@@ -1,0 +1,21 @@
+# Visual Studio's own files and build output
+.vs/
+obj/
+x64/
+dll/
+*.vcxproj.user
+*.VC.db
+*.VC.opendb
+*.ipch
+
+# The compiled app in bin (but keep the bin/data folder)
+bin/*.exe
+bin/*.dll
+bin/*.pdb
+bin/*.ilk
+bin/*.exp
+bin/*.lib
+
+# Private: your API key and your saved cities
+bin/data/config.json
+bin/data/settings.json
