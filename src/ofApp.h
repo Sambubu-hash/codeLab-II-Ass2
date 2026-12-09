@@ -1,24 +1,43 @@
 #pragma once
 
+#include "Button.h"
+#include "TextBox.h"
+#include "WeatherService.h"
 #include "ofMain.h"
 
-class ofApp : public ofBaseApp{
+class ofApp : public ofBaseApp {
+public:
+	void setup();
+	void update();
+	void draw();
+	void keyPressed(int key);
+	void mousePressed(int x, int y, int button);
 
-	public:
-		void setup();
-		void update();
-		void draw();
+	// Our own functions
+	void startAction(std::string action);
+	void runAction();
+	bool isValidCity(std::string city);
+	std::string showTemp(float celsius);
+	void drawWeather();
 
-		void keyPressed(int key);
-		void keyReleased(int key);
-		void mouseMoved(int x, int y );
-		void mouseDragged(int x, int y, int button);
-		void mousePressed(int x, int y, int button);
-		void mouseReleased(int x, int y, int button);
-		void mouseEntered(int x, int y);
-		void mouseExited(int x, int y);
-		void windowResized(int w, int h);
-		void dragEvent(ofDragInfo dragInfo);
-		void gotMessage(ofMessage msg);
-		
+	// The objects that make up the app
+	WeatherService weather; // for normal searches
+	TextBox searchBox;
+	Button searchButton;
+	Button unitButton;
+
+	// Fonts in three sizes
+	ofTrueTypeFont smallFont;
+	ofTrueTypeFont mediumFont;
+	ofTrueTypeFont bigFont;
+
+	bool hasWeather = false; // true once a search has worked
+	bool useCelsius = true; // false means show Fahrenheit
+	std::string message; // error or help message shown to the user
+
+	// What the user asked for, e.g. "search" ("" means nothing).
+	// We wait until the "please wait" message has been drawn before doing it,
+	// because the window can't redraw while it waits for the API.
+	std::string waitingAction = "";
+	bool messageDrawn = false;
 };

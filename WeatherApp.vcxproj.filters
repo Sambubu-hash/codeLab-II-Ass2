@@ -13,6 +13,9 @@
     <ClCompile Include="src\Button.cpp">
       <Filter>src</Filter>
     </ClCompile>
+    <ClCompile Include="src\TextBox.cpp">
+      <Filter>src</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <Filter Include="src">
@@ -30,6 +33,9 @@
       <Filter>src</Filter>
     </ClInclude>
     <ClInclude Include="src\Button.h">
+      <Filter>src</Filter>
+    </ClInclude>
+    <ClInclude Include="src\TextBox.h">
       <Filter>src</Filter>
     </ClInclude>
   </ItemGroup>
