@@ -3,6 +3,7 @@
 #include "Button.h"
 #include "TextBox.h"
 #include "WeatherService.h"
+#include "HomeHerePanel.h"
 #include "ofMain.h"
 
 class ofApp : public ofBaseApp {
@@ -22,8 +23,11 @@ public:
 
 	// The objects that make up the app
 	WeatherService weather; // for normal searches
+	HomeHerePanel homeHere; // our unique feature: home vs here
 	TextBox searchBox;
 	Button searchButton;
+	Button setHomeButton;
+	Button setHereButton;
 	Button unitButton;
 
 	// Fonts in three sizes
@@ -35,7 +39,7 @@ public:
 	bool useCelsius = true; // false means show Fahrenheit
 	std::string message; // error or help message shown to the user
 
-	// What the user asked for, e.g. "search" ("" means nothing).
+	// What the user asked for: "search", "home" or "here" ("" means nothing).
 	// We wait until the "please wait" message has been drawn before doing it,
 	// because the window can't redraw while it waits for the API.
 	std::string waitingAction = "";

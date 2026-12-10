@@ -13,14 +13,19 @@ void ofApp::setup() {
 	// Place the text box and buttons (x, y, width, height).
 	searchBox.setup(40, 80, 420, 50);
 	searchButton.setup("Search", 470, 80, 110, 50);
+	setHomeButton.setup("Set as Home", 590, 80, 150, 50);
+	setHereButton.setup("Set as Here", 750, 80, 140, 50);
 	unitButton.setup("°C", 900, 80, 60, 50);
 
 	// Load the API key. Without one, the app can't get any weather.
 	if (weather.loadApiKey()) {
-		message = "Type a city and press Enter or click Search.";
+		message = "Search for any city, or set your home city and the city you live in.";
 	} else {
 		message = "No API key found. Copy config.example.json to config.json and add your key.";
 	}
+
+	// Load the saved home and here cities and get their weather.
+	homeHere.setup();
 }
 
 //--------------------------------------------------------------
@@ -29,6 +34,9 @@ void ofApp::update() {
 	if (waitingAction != "" && messageDrawn) {
 		runAction();
 	}
+
+	// Lets the home/here panel refresh itself every 10 minutes.
+	homeHere.update();
 }
 
 //--------------------------------------------------------------
@@ -43,11 +51,16 @@ void ofApp::draw() {
 	// Search area
 	searchBox.draw(mediumFont);
 	searchButton.draw(mediumFont);
+	setHomeButton.draw(smallFont);
+	setHereButton.draw(smallFont);
 	unitButton.draw(mediumFont);
 
 	// Message line (help text or an error)
 	ofSetColor(255);
 	smallFont.drawString(message, 40, 160);
+
+	// Our unique feature: home vs here, always on screen
+	homeHere.draw(smallFont, mediumFont, bigFont, useCelsius);
 
 	// Only draw the search result once we have one.
 	if (hasWeather) {
@@ -105,7 +118,11 @@ void ofApp::startAction(std::string action) {
 	}
 
 	// Show a "please wait" message now; update() does the action on the next frame.
-	message = "Searching...";
+	if (action == "search") {
+		message = "Searching...";
+	} else {
+		message = "Getting the weather for " + city + "...";
+	}
 	waitingAction = action;
 	messageDrawn = false;
 }
@@ -121,6 +138,18 @@ void ofApp::runAction() {
 		} else {
 			hasWeather = false;
 			message = weather.errorMessage;
+		}
+	} else if (waitingAction == "home") {
+		if (homeHere.setHome(city)) {
+			message = "Home city saved.";
+		} else {
+			message = homeHere.errorMessage;
+		}
+	} else if (waitingAction == "here") {
+		if (homeHere.setHere(city)) {
+			message = "Current city saved.";
+		} else {
+			message = homeHere.errorMessage;
 		}
 	}
 
@@ -170,6 +199,12 @@ void ofApp::keyPressed(int key) {
 void ofApp::mousePressed(int x, int y, int button) {
 	if (searchButton.isClicked(x, y)) {
 		startAction("search");
+	}
+	if (setHomeButton.isClicked(x, y)) {
+		startAction("home");
+	}
+	if (setHereButton.isClicked(x, y)) {
+		startAction("here");
 	}
 
 	if (unitButton.isClicked(x, y)) {
